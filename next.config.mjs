@@ -36,6 +36,27 @@ const nextConfig = {
         destination: '/dashboard',
         permanent: true,
       },
+      // 已下线的旧博客文章 slug：源码数据中已不存在，301 回博客列表，避免软 404 占用抓取配额。
+      {
+        source: '/blog/tiktok-analytics-metrics-that-matter',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/blog/tiktok-creator-fund-payment-explained-2026',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/blog/tiktok-creator-fund-vs-brand-deals',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/blog/tokvalue-vs-social-blade',
+        destination: '/blog',
+        permanent: true,
+      },
     ]
   },
   async headers() {

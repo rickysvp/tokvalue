@@ -120,7 +120,7 @@ And yes, it's actually free. No credit card, no demo call, no "unlock the real n
 
 <details>
   <summary>How much is my TikTok account worth, really?</summary>
-  That's exactly what the free valuation tells you. Enter your handle and you'll get a niche-aware dollar range based on real market data, not a follower-count multiplier. [Get your free valuation →](/ )
+  That's exactly what the free valuation tells you. Enter your handle and you'll get a niche-aware dollar range based on real market data, not a follower-count multiplier. [Get your free valuation →](/)
 </details>
 
 ## The Bottom Line
@@ -129,7 +129,7 @@ And yes, it's actually free. No credit card, no demo call, no "unlock the real n
 
 If you just want a quick number to feel good, any of them will do. If you want a number you can actually take into a brand negotiation, use a tool that weights niche, engagement, and monetization — not just follower count.
 
-**Get your free TikTok account valuation →** [Start here](/ )`
+**Get your free TikTok account valuation →** [Start here](/)`
 }
 
 // ── Post 31 ── Is TokValue Free? (Free vs Paid) ──────────────────────────────
@@ -246,7 +246,7 @@ We wrote a separate guide on [how much a TikTok account is actually worth](/blog
 
 <details>
   <summary>How much is my TikTok account worth?</summary>
-  That's the whole point — you can find out free in about a minute. Enter your handle and get a niche-aware dollar range based on real market data. [Get your free valuation →](/ )
+  That's the whole point — you can find out free in about a minute. Enter your handle and get a niche-aware dollar range based on real market data. [Get your free valuation →](/)
 </details>
 
 ## The Bottom Line
@@ -255,7 +255,7 @@ TokValue is free where it matters — the valuation itself. The paid tier exists
 
 If you've been burned by a "free calculator" that charged you at the last step, this isn't that. The number is free. The workup is optional.
 
-**Get your free TikTok account valuation →** [Start here](/ )`
+**Get your free TikTok account valuation →** [Start here](/)`
 }
 
 export const PHASE2_BATCH7 = [post30, post31]

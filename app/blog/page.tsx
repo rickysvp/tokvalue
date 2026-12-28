@@ -6,8 +6,12 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import BlogIndexClient from './blog-index-client'
 
+// 数据走本地 lib/blog，不依赖请求时数据，锁定静态生成
+
+export const dynamic = 'force-static'
+
 export const metadata: Metadata = {
-  title: 'TokValue Blog — TikTok Creator Economy Insights',
+  title: 'TikTok Creator Economy Insights: Valuation, Deals & Analytics',
   description:
     'Expert guides on TikTok account valuation, brand deal pricing, creator monetization, and analytics. Data-driven insights for TikTok creators at every tier.',
   openGraph: {

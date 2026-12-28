@@ -12,6 +12,9 @@ import { ReadingProgress } from './ReadingProgress'
 import { BlogPostJsonLd } from './BlogPostJsonLd'
 import { ArticleContent } from './ArticleContent'
 
+// 数据走本地 lib/blog + generateStaticParams，锁定静态生成
+export const dynamic = 'force-static'
+
 export function generateStaticParams() {
   return getAllPosts().map(p => ({ slug: p.slug }))
 }
@@ -19,13 +22,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const post = getPostBySlug(slug)
-  if (!post) return { title: 'Post Not Found — TokValue Blog' }
+  if (!post) return { title: 'Post Not Found' }
 
   const author = getAuthorBySlug(post.author)
   const url = `https://tokvalue.com/blog/${slug}`
 
   return {
-    title: `${post.title} — TokValue Blog`,
+    title: post.title,
     description: post.description,
     openGraph: {
       title: post.title,

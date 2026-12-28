@@ -15,10 +15,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const author = getAuthorBySlug(slug)
-  if (!author) return { title: 'Author Not Found — TokValue Blog' }
+  if (!author) return { title: 'Author Not Found' }
   const url = `https://tokvalue.com/authors/${author.slug}`
   return {
-    title: `${author.name} — ${author.role} | TokValue`,
+    title: `${author.name} — ${author.role}`,
     description: author.bio.slice(0, 155),
     alternates: { canonical: url },
     openGraph: {

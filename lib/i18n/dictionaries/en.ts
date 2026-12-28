@@ -5,9 +5,9 @@ const en = {
 
   // ── SEO / Metadata ──
   seo: {
-    title: "What's Your TikTok Really Worth? — TokValue",
-    description: 'Most creators quietly underprice themselves. See your true commercial value, what\'s holding it back, and a 30-day plan to raise it. First full report $3.99 — one-time, no subscription.',
-    shortDescription: 'See what your TikTok is really worth — and how to raise it. First full report $3.99, one-time.',
+    title: "TikTok Account Value Calculator: How Much Is Your TikTok Worth? | TokValue",
+    description: 'Free TikTok account value calculator that estimates your brand deal rates, engagement value, and what your account is worth in 2026 — a niche-based valuation in seconds.',
+    shortDescription: 'See what your TikTok is really worth: brand deal estimate, engagement value, and a 30-day plan to raise it. First report $3.99, one-time.',
   },
 
   // ── Common / Shared ──
@@ -252,6 +252,18 @@ const en = {
         q7: {
           q: 'Do credits expire?',
           a: 'No. Buy a pack now and use it whenever. Your credits stay linked to your email until you spend them.',
+        },
+        q8: {
+          q: 'How much is a TikTok account worth?',
+          a: 'A TikTok account is valued mainly by brand deal potential, engagement quality, audience location, niche, and content consistency — not follower count alone. A focused 80K-follower beauty account can earn more per deal than a 500K-follower meme account. Enter your handle above for a niche-based dollar range in seconds.',
+        },
+        q9: {
+          q: 'How does a TikTok account value calculator work?',
+          a: 'A calculator pulls public profile data — followers, average views, engagement, posting consistency — then applies niche and country multipliers and benchmark CPM/RPM rates to estimate annual brand deal value and a value tier. TokValue scores 10 dimensions and separates vanity followers from commercially valuable ones.',
+        },
+        q10: {
+          q: 'What is a good engagement rate on TikTok?',
+          a: 'Above 5% is strong for most niches, 3–5% is average, and under 2% usually signals weak content or inactive followers. Benchmarks vary by niche and follower size; smaller accounts often post higher engagement rates. Compare your own rate against your niche, not a single global number.',
         },
       },
     },

@@ -31,7 +31,7 @@ You're probably here for one of two reasons: you found Exolyt searching for "Tik
 
 Both are fair. Exolyt is one of the most respected TikTok-only analytics platforms in the creator economy — and one of the least accessible to the people it most affects: creators. It's a powerful tool with a real problem: **nobody tells you what it costs, or what your account is worth.**
 
-We evaluate TikTok account value at [TokValue](/ ), and the question creators actually need answered is "**how much is my account worth?**" For context on how account value works, read our [complete TikTok account valuation guide](/blog/tiktok-account-worth-2026).
+We evaluate TikTok account value at [TokValue](/), and the question creators actually need answered is "**how much is my account worth?**" For context on how account value works, read our [complete TikTok account valuation guide](/blog/tiktok-account-worth-2026).
 
 ## Why You're Searching "Exolyt" Right Now
 
@@ -76,7 +76,7 @@ None of this makes Exolyt a bad tool. It makes it the wrong tool for most creato
 - **No creator-grade entry point.** A free trial that ends in a sales call is not a free tier.
 - **Deep, not broad.** Exolyt covers TikTok deeply but nothing else.
 
-The pattern is familiar: the creator economy's analytics industry built tools for the brands that pay creators, not for the creators themselves. That's why we built [TokValue](/ ) differently. For a broader look at this category's other big name, see our [HypeAuditor review for TikTok creators](/blog/hypeauditor-review-tiktok-2026).
+The pattern is familiar: the creator economy's analytics industry built tools for the brands that pay creators, not for the creators themselves. That's why we built [TokValue](/) differently. For a broader look at this category's other big name, see our [HypeAuditor review for TikTok creators](/blog/hypeauditor-review-tiktok-2026).
 
 ## TokValue's Approach
 
@@ -141,7 +141,7 @@ The one thing we'd push back on: **don't pay enterprise prices for answers you c
 
 <details>
   <summary>Which tool is better for a small TikTok creator?</summary>
-  TokValue, by a wide margin. You get your account's value and what you can charge for brand deals, for free, without enterprise onboarding. Exolyt's depth is real but aimed at brands with campaign budgets. Start with a [free valuation](/ ).
+  TokValue, by a wide margin. You get your account's value and what you can charge for brand deals, for free, without enterprise onboarding. Exolyt's depth is real but aimed at brands with campaign budgets. Start with a [free valuation](/).
 </details>
 
 ## The Bottom Line
@@ -150,7 +150,7 @@ Exolyt is a legitimate, well-built enterprise tool. If you're a brand or agency,
 
 If you're a creator, the tool you actually need tells you what your account is worth — not what a competitor's trend line looks like. That's the gap Exolyt leaves open, and the entire reason TokValue exists.
 
-**Get your free TikTok account valuation →** [Start here](/ )
+**Get your free TikTok account valuation →** [Start here](/)
 `,
 }
 
@@ -187,7 +187,7 @@ Pentos built its reputation on **access**: it was an early partner in TikTok\'s 
 
 But here\'s the question nobody in Pentos\'s marketing answers: **what does a creator do with a tool built to track brand campaigns?**
 
-At [TokValue](/ ), we focus on the creator-side question: not "what are brands doing on TikTok" but "**how much is my account worth and what should I charge for a brand deal?**" This guide compares the two honestly — Pentos's real strengths first, then where it leaves creators behind. If you want the full picture of how account value works, start with our [complete TikTok account valuation guide](/blog/tiktok-account-worth-2026).
+At [TokValue](/), we focus on the creator-side question: not "what are brands doing on TikTok" but "**how much is my account worth and what should I charge for a brand deal?**" This guide compares the two honestly — Pentos's real strengths first, then where it leaves creators behind. If you want the full picture of how account value works, start with our [complete TikTok account valuation guide](/blog/tiktok-account-worth-2026).
 
 ## Why People Search "Pentos"
 
@@ -234,7 +234,7 @@ Pentos is a good product for its actual customers. Here\'s why it\'s the wrong f
 - **B2B onboarding friction.** Demo calls, sales conversations, quarterly contracts — none of this makes sense for a creator with 20K followers who wants a number, not a vendor relationship.
 - **Overkill for growth.** Pentos is competitive intelligence, not growth advice. It won\'t tell you what content to make or how to convert followers into income.
 
-The creator economy has a structural gap: brands have enterprise-grade tools, creators have... spreadsheets. That\'s the gap [TokValue](/ ) was built to close. For a creator-focused take on the broader analytics category, see our [best TikTok analytics tools guide](/blog/best-tiktok-analytics-tools-2026).
+The creator economy has a structural gap: brands have enterprise-grade tools, creators have... spreadsheets. That\'s the gap [TokValue](/) was built to close. For a creator-focused take on the broader analytics category, see our [best TikTok analytics tools guide](/blog/best-tiktok-analytics-tools-2026).
 
 ## TokValue\'s Approach
 
@@ -301,7 +301,7 @@ It\'s free to get your valuation, focused on the creator, and built on real mark
 
 Whether you\'re running a brand\'s TikTok strategy or building your own creator business, the tool you need depends on the question you\'re asking. If your question is "how much is my account worth," that\'s a question Pentos was never designed to answer — and one TokValue answers in seconds.
 
-**Get your free TikTok account valuation →** [Start here](/ )
+**Get your free TikTok account valuation →** [Start here](/)
 
 *For related reading: [Exolyt vs TokValue — enterprise vs creator analytics](/blog/exolyt-vs-tokvalue-2026), [TokValue vs Social Blade — tracking vs business intelligence](/blog/social-blade-vs-hypeauditor-vs-tokvalue), and [the complete TikTok account valuation guide](/blog/tiktok-account-worth-2026).*
 `,
@@ -338,7 +338,7 @@ Hyplyt is one of those tools you discover in a Reddit thread or a creator Discor
 
 We\'re not going to bury the lede: Hyplyt is a decent tool, and if you\'re a creator who wants better growth tracking, it\'s a reasonable purchase. But it answers a different question than the one most creators actually need answered.
 
-At [TokValue](/ ), we focus on a single question, and the pattern is consistent: creators don't fail from lack of data — they fail from not knowing what their data is *worth*. Hyplyt tells you how your numbers change. TokValue tells you what your numbers mean in dollars. This guide compares both honestly. For the full framework, read our [complete TikTok account valuation guide](/blog/tiktok-account-worth-2026).
+At [TokValue](/), we focus on a single question, and the pattern is consistent: creators don't fail from lack of data — they fail from not knowing what their data is *worth*. Hyplyt tells you how your numbers change. TokValue tells you what your numbers mean in dollars. This guide compares both honestly. For the full framework, read our [complete TikTok account valuation guide](/blog/tiktok-account-worth-2026).
 
 ## Why Creators Find Hyplyt
 
@@ -444,7 +444,7 @@ It\'s free to get your valuation, and it\'s designed for the moment when numbers
 
 The creator economy in 2026 rewards creators who know their numbers — and especially those who know what their numbers are *worth*. Growth tools like Hyplyt help you move the numbers. Valuation tools like TokValue tell you what the numbers mean when it\'s time to get paid.
 
-**Get your free TikTok account valuation →** [Start here](/ )
+**Get your free TikTok account valuation →** [Start here](/)
 
 *For related reading: [Exolyt vs TokValue](/blog/exolyt-vs-tokvalue-2026), [Pentos vs TokValue](/blog/pentos-vs-tokvalue-2026), and [TokValue vs Social Blade](/blog/social-blade-vs-hypeauditor-vs-tokvalue).*
 `,
@@ -476,7 +476,7 @@ export const post29: BlogPost = {
 
 TikTok passed 1.5 billion monthly active users years ago, and the analytics industry around it has matured into a crowded, confusing market. Enterprise platforms charge four figures a month. Free tools give you follower counts and nothing else. Somewhere in between, most creators and brands just want one honest answer: **which tool actually helps me make more money?**
 
-We built [TokValue](/ ) and have tested or analyzed the output of most tools in this space. This guide ranks the 10 tools we'd actually recommend in 2026 — with honest pros, cons, and real pricing. No affiliate fluff. For the deeper framework behind account value, read our [complete TikTok account valuation guide](/blog/tiktok-account-worth-2026).
+We built [TokValue](/) and have tested or analyzed the output of most tools in this space. This guide ranks the 10 tools we'd actually recommend in 2026 — with honest pros, cons, and real pricing. No affiliate fluff. For the deeper framework behind account value, read our [complete TikTok account valuation guide](/blog/tiktok-account-worth-2026).
 
 ## Why You Need TikTok Analytics Tools in 2026
 
@@ -652,7 +652,7 @@ EchoTik tracks products, sales velocity, and store performance on TikTok Shop �
 
 The best TikTok analytics tool in 2026 isn\'t the most expensive one — it\'s the one that answers *your* question. For creators, the question that pays is "what is my account worth?" And that answer is free.
 
-**Get your free TikTok account valuation →** [Start here](/ )
+**Get your free TikTok account valuation →** [Start here](/)
 
 *For related reading: [Exolyt vs TokValue](/blog/exolyt-vs-tokvalue-2026), [Pentos vs TokValue](/blog/pentos-vs-tokvalue-2026), [Hyplyt vs TokValue](/blog/hyplyt-vs-tokvalue-2026), and [the complete TikTok account valuation guide](/blog/tiktok-account-worth-2026).*
 `,

@@ -35,10 +35,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const category = CATEGORIES[slug]
-  if (!category) return { title: 'Category Not Found — TokValue Blog' }
+  if (!category) return { title: 'Category Not Found' }
 
   return {
-    title: `${category.name} Guides — TokValue Blog`,
+    title: `${category.name} Guides`,
     description: category.description,
     alternates: {
       canonical: `https://tokvalue.com/blog/category/${slug}`,

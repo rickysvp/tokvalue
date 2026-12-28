@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ tag: stri
   const postCount = getPostsByTag(tagName).length
 
   return {
-    title: `Articles tagged "${tagName}" — TokValue Blog`,
+    title: `Articles tagged "${tagName}"`,
     description: `All articles tagged with "${tagName}" on TokValue Blog.`,
     alternates: {
       canonical: `https://tokvalue.com/blog/tag/${tag}`,
