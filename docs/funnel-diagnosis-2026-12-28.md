@@ -132,3 +132,15 @@
 - 脚本：`tmp/diag-business.cjs`（业务表增量）、`tmp/diag-orders.cjs`（pending/余额）、`tmp/diag-events.cjs`（事件类型分布）、`tmp/diag-creem.cjs`、`tmp/diag-creem-tx.cjs`（Creem API 探测，因只有测试密钥失效）
 - 副作用清理：为验证支付链路创建过 1 条测试会话 `qa-diag-20261228@example.com`，已从 `pending_purchases` 删除；Creem 侧留下 1 个未支付会话，不影响账务
 - 提醒：每查一次库都会唤醒 Neon compute，脚本已尽量合并成单次往返，后续复跑请保持同一原则
+
+---
+
+## 七、2026-12-29 追加落地（"3 个都做"）
+
+| # | 改动 | 状态 | 验证 |
+|---|------|------|------|
+| 1 | 定价卡主推切到 Growth（6 份 $9.99 / $1.67 每份，Best Value），First Report 保留 Intro Price 徽章 | 已上线（`0829dd5`） | 无头 Chrome 渲染首页：仅 1 张卡带 `lg:scale-[1.06]` 放大高亮，内容为 Growth / $9.99 / 6 evaluations / $1.67 per evaluation / Save 58% |
+| 2 | 文章页底部静态 CTA 换成内嵌 handle 评估框（`components/blog/InlineEvaluator.tsx`），读文章即可直接输入 handle，回车跳到 `/evaluate/<handle>` 自动开始评估 | 已上线（`0829dd5`） | `https://tokvalue.com/blog/is-tokvalue-free-2026` HTML 内含 "What is your account actually worth?" / `your_tiktok_handle` / "Value my account"；埋点 `blog_inline_submit` |
+| 3 | Creem 后台为全部产品开启购物车放弃召回 | 已开启 | 后台 toast「已在所有产品上启用了购物车放弃恢复」；产品详情页 pack1（`prod_fKM7f1SpAYpG24kGrGagY`）与 pack6（`prod_6pWUzlON7Uv5ixMx2W0GZu`）均显示「恢复邮件已开启」 |
+
+注意：Creem 对每笔被召回并成功付款的订单收取 **5% 费用**（开启弹窗原文："A 5% fee applies to each recovered payment"）。12 月那 2 个放弃（`lapetar02@gmail.com`、`moneywaycompny0@gmail.com`）是否会收到补发召回邮件，取决于 Creem 的召回触发窗口，未验证。
