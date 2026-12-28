@@ -27,11 +27,20 @@ function generateUUID(): string {
  * - 用 sessionStorage 存 session_id 做 UV 去重
  * - 单一来源：app/page.tsx 不再重复发 page_view
  */
+// 模块级去重：React StrictMode / 组件重挂载会让同一 pathname 的 effect 跑两次，
+// 导致 page_view 双发（库里同 session 同秒两条）。同路径 3 秒内只发一次。
+let lastSentPath = ''
+let lastSentAt = 0
+
 export function PageViewTracker() {
   const pathname = usePathname()
 
   useEffect(() => {
     if (!pathname) return
+    const now = Date.now()
+    if (pathname === lastSentPath && now - lastSentAt < 3000) return
+    lastSentPath = pathname
+    lastSentAt = now
     // 采集 utm（首次访问时从 URL 解析写入 sessionStorage）
     captureUtm()
     // 从 sessionStorage 读取或生成 session_id（标签页级别去重）

@@ -26,7 +26,11 @@ export async function GET(req: NextRequest) {
   const sort = (SORTS as readonly string[]).includes(sortParam) ? sortParam : 'latest'
   const statusParam = req.nextUrl.searchParams.get('status') === 'sold' ? 'sold' : 'active'
   const { items, total } = await listActiveListings(page, pageSize, sort as ListingSort, statusParam as 'active' | 'sold')
-  return NextResponse.json({ items: items.map(l => toPublicListing(l)), total, page, pageSize })
+  // 公开列表 CDN 缓存 1 小时，减少 Neon 唤醒；mine=1 私有分支在上方已返回，不走公共缓存
+  return NextResponse.json(
+    { items: items.map(l => toPublicListing(l)), total, page, pageSize },
+    { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } }
+  )
 }
 
 // POST /api/marketplace/listings —— JWT + 付费报告资格

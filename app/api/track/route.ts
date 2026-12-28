@@ -63,6 +63,11 @@ const TRACK_EVENT_TYPES: readonly string[] = [
  * - username/email/metadata 字段校验与截断，防垃圾数据
  */
 export async function POST(req: NextRequest) {
+  // 客户端埋点落库开关：默认关闭，避免每次 page_view 都唤醒 Neon（限流表+analytics 双写烧免费额度）。
+  // 在 Vercel 设置 ANALYTICS_TO_DB=1 可恢复全部客户端埋点；服务端业务事件直写 recordEventFromRequest 不受影响。
+  if (process.env.ANALYTICS_TO_DB !== '1') {
+    return NextResponse.json({ ok: true, skipped: true })
+  }
   try {
     const body = await req.json()
 

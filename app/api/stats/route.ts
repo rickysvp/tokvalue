@@ -14,11 +14,12 @@ interface StatsPayload {
 const DATABASE_URL = (process.env.DATABASE_URL || process.env.POSTGRES_URL || '').replace(/\s+/g, '')
 // 社会证明基线：上线前/未计入的评估次数，仅存服务端 env，显示值 = 基线 + 真实次数（持续增长）
 const BASELINE_EVALUATIONS = Math.max(0, Number(process.env.STATS_BASELINE_EVALUATIONS || 0))
-const TTL_MS = 60_000
+// 6 小时：社会证明数字不需要分钟级新鲜度，长缓存避免每次首页访问都唤醒 Neon
+const TTL_MS = 6 * 60 * 60_000
 const ATTEMPT_TIMEOUT_MS = 7_000
 const ATTEMPTS = 2
 
-// 首页社会证明：成功后缓存 60s；查询失败/超时返回上一次成功值（stale），绝不返回编造的 0。
+// 首页社会证明：成功后缓存 6 小时（内存 + CDN）；查询失败/超时返回上一次成功值（stale），绝不返回编造的 0。
 let cached: { at: number; data: StatsPayload } | null = null
 let sql: NeonQueryFunction<false, false> | null = null
 
@@ -62,9 +63,11 @@ function withTimeout<T>(work: Promise<T>, ms: number, label: string): Promise<T>
 }
 
 const NO_STORE = { 'Cache-Control': 'no-store, max-age=0' }
+// 成功响应走 CDN 缓存 6 小时，绝大多数首页访问不再打到函数/数据库
+const CDN_CACHE = { 'Cache-Control': 'public, s-maxage=21600, stale-while-revalidate=86400' }
 
 function respond(data: StatsPayload, source: 'fresh' | 'cache' | 'stale') {
-  return NextResponse.json(data, { headers: { ...NO_STORE, 'X-Stats-Source': source } })
+  return NextResponse.json(data, { headers: { ...CDN_CACHE, 'X-Stats-Source': source } })
 }
 
 export async function GET() {

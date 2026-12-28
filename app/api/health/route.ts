@@ -2,7 +2,16 @@ import { NextResponse } from 'next/server'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET() {
+export async function GET(req: Request) {
+  // 默认不查库：外部 uptime 监控定时打本接口时不再唤醒 Neon。带 ?db=1 才做完整 DB 检查。
+  if (new URL(req.url).searchParams.get('db') !== '1') {
+    return NextResponse.json({
+      status: 'ok',
+      vercel: !!process.env.VERCEL,
+      nodeEnv: process.env.NODE_ENV,
+      dbCheck: 'skipped (use ?db=1 for full check)',
+    })
+  }
   const rawUrl = (process.env.DATABASE_URL || process.env.POSTGRES_URL || '')
   const dbUrl = rawUrl.replace(/\s+/g, '')
   let pgOk = false

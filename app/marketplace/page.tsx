@@ -1,7 +1,8 @@
 import Link from 'next/link'
+import { unstable_cache } from 'next/cache'
 import { getServerDict } from '@/lib/i18n/server'
 import { listActiveListings, listNiches, toPublicListing, retryOnTransient } from '@/lib/marketplace-db'
-import type { ListingRow, ListingSort, PriceBand } from '@/lib/marketplace-db'
+import type { ListingSort, PriceBand } from '@/lib/marketplace-db'
 import ListingCard from '@/components/marketplace/ListingCard'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -13,6 +14,18 @@ export const metadata = { title: 'TikTok Account Marketplace | TokValue' }
 const SORTS: ListingSort[] = ['latest', 'deal_desc', 'fresh', 'valuation_desc', 'valuation_asc', 'followers_desc']
 const BANDS: PriceBand[] = ['lt1000', '1k-10k', '10k-50k', 'gt50k']
 
+// 公开列表数据缓存 1 小时，避免每次访问都唤醒 Neon（新挂牌最多延迟 1 小时出现在列表页）。
+// 只缓存 toPublicListing 的公开投影，不缓存 contact 等私有字段；筛选参数作为函数入参进入缓存 key。
+const getCachedMarketplace = unstable_cache(
+  async (page: number, sort: ListingSort, status: 'active' | 'sold', niche: string | null, price: PriceBand | null) => {
+    const niches = await retryOnTransient(() => listNiches())
+    const res = await retryOnTransient(() => listActiveListings(page, 24, sort, status, { niche, priceBand: price }))
+    return { niches, publicItems: res.items.map(l => toPublicListing(l)), total: res.total }
+  },
+  ['marketplace-page'],
+  { revalidate: 3600 }
+)
+
 export default async function MarketplacePage({ searchParams }: { searchParams: Promise<{ page?: string; sort?: string; status?: string; niche?: string; price?: string }> }) {
   const dict = getServerDict()
   const sp = await searchParams
@@ -22,21 +35,20 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
   const niche = (sp.niche || '').trim() || null
   const price = (BANDS.includes(sp.price as PriceBand) ? sp.price : null) as PriceBand | null
 
-  let rows: ListingRow[] = []
   let total = 0
   let niches: string[] = []
+  let publicItems: ReturnType<typeof toPublicListing>[] = []
   // DB 抖动（Neon 冷连接 fetch failed）不能伪装成"还没有人挂牌"——那会让买家以为市场是空的
   let dbUnavailable = false
   try {
-    niches = await retryOnTransient(() => listNiches())
-    const res = await retryOnTransient(() => listActiveListings(page, 24, sort, status, { niche, priceBand: price }))
-    rows = res.items
+    const res = await getCachedMarketplace(page, sort, status, niche, price)
+    niches = res.niches
+    publicItems = res.publicItems
     total = res.total
   } catch (err) {
     dbUnavailable = true
     console.error('[marketplace] listings query failed', err)
   }
-  const publicItems = rows.map(l => toPublicListing(l))
   const now = Date.now()
 
   // 保留其余筛选条件的链接构造器

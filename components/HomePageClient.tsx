@@ -116,7 +116,7 @@ export default function HomePage() {
 
   // Fetch real stats —— 只接受结构完整的真实响应；失败/503 时保留上一次成功值（含本地缓存）
   const refreshStats = useCallback(() => {
-    fetch('/api/stats', { cache: 'no-store' })
+    fetch('/api/stats')
       .then(r => (r.ok ? r.json() : null))
       .then((data: Stats | null) => {
         if (!data || typeof data.accountsEvaluated !== 'number') return

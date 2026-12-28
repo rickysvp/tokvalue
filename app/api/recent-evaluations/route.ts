@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server'
 import { neon } from '@neondatabase/serverless'
 import type { RecentEvaluation } from '@/types'
 
-export const dynamic = 'force-dynamic'
-export const revalidate = 60
+// 社会证明数据变化慢，ISR 缓存 6 小时，避免每次首页访问都唤醒 Neon
+// （原 force-dynamic 与 revalidate 并存会让 revalidate 失效）
+export const revalidate = 21600
 
 /**
  * GET /api/recent-evaluations
@@ -69,7 +70,7 @@ export async function GET() {
 
     return NextResponse.json(
       { evaluations },
-      { headers: { 'Cache-Control': 'public, max-age=60, s-maxage=60' } }
+      { headers: { 'Cache-Control': 'public, max-age=60, s-maxage=21600, stale-while-revalidate=86400' } }
     )
   } catch (err) {
     console.error('[recent-evaluations] error:', err)
