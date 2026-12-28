@@ -92,6 +92,20 @@
 - blog 文章 CTA 从"评估我的账号"改成"看一份免费样本报告"（字典里已有 `demoLink`），把信息型流量先降到低门槛动作，再谈付费。
 - 与已交付的《同质文章簇合并方案》叠起来：那 5 篇同质文章在互相抢排名，也在互相稀释 CTA。
 
+## 五之二、2026-12-28 晚补：三个把漏斗彻底归零的硬阻断（已修并线上验证）
+
+上一轮只修了「no token → 402 硬墙」，端到端自测时又挖出三个真·阻断，全部当天修完：
+
+| # | 症状 | 根因 | 修法 | 证据 |
+| --- | --- | --- | --- | --- |
+| 1 | `POST /api/auth/send-code` 恒 500 `SEND_FAILED` | `verification_codes.amount` 是 `integer`，价格改 $3.99 后 INSERT 报 `22P02 invalid input syntax for type integer: 3.99` | `ALTER COLUMN amount TYPE numeric(12,2)` | 本地 `next dev` 复现同一条 22P02；改后本地与线上都返回 `delivered:true` |
+| 2 | 头部账号评估必 500 | `evaluations.total_likes` 等四个计数列是 `integer`，`charlidamelio` 的 `total_likes = 12,437,876,836` 溢出 `22003 out of range` | 四个计数列改 `bigint` | `analytics_events` 里那条 `api_error` 记着原始报错 `value "12437876836" is out of range for type integer` |
+| 3 | 邮箱验证通过后立刻撞 402 `NO_CREDITS`，teaser 永远看不到 | `/api/evaluate` 只要带 token 就进付费分支，0 余额即 402；前端验证成功后自动重评，正好被这道门挡住 | token 合法但余额 <= 0 且 `FREE_TEASER` 开启时，落到免费路径 | 修复前 `verify 200 → evaluate 402`；修复后 `verify 200 → evaluate 200 access_level=teaser` |
+
+端到端验证（`charlidamelio`，修复后实测响应）：`access_level=teaser`、`isFree=true`、`score=70 / tier B`、`totalLikes=12437876836`（bigint 生效）、`businessValue.totalValue $1,465,985–$1,983,391`、`readinessBand=Strong Value`、`dataConfidence=high`、1 条 `primaryRateBlocker`、`growthTaskPreview` 有值、Top3 视频 3 条；`dimensions / summary / verdict / advice` 全部为 null（锁定字段没有泄露）。
+
+可重放的 SQL 见 `docs/sql/2026-12-28-funnel-blockers.sql`；代码改动见本节末尾提交记录。
+
 ## 六、已落地的改动（2026-12-28，提交 052c283，已部署上线）
 
 按"先恢复价值、再谈收钱"的思路，当天直接上线了以下 7 处改动，全部可回退：
