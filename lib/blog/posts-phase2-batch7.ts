@@ -195,7 +195,7 @@ The paid tier is for creators and sellers who need the full picture to negotiate
 - **Dollar valuation breakdown** — the exact components behind your number
 - **PDF/PNG export** — a shareable report you can send to brands or buyers
 
-Think of the free tier as the answer, and the paid tier as the workup. If you're negotiating a $5,000 brand deal, the $9 report that justifies your asking price is cheap insurance.
+Think of the free tier as the answer, and the paid tier as the workup. If you're negotiating a $5,000 brand deal, the $3.99 report that justifies your asking price is cheap insurance.
 
 ## How the Pricing Works
 
@@ -203,9 +203,9 @@ Pricing is one-time, not a subscription:
 
 | Package | Credits | Price | Per evaluation |
 |---------|---------|-------|----------------|
-| Single | 1 | $9 | $9 |
-| Growth | 6 | $29 | ~$4.83 |
-| Power | 30 | $99 | $3.30 |
+| First Report | 1 | $3.99 | $3.99 |
+| Growth | 6 | $9.99 | ~$1.67 |
+| Studio | 30 | $29.99 | ~$1.00 |
 
 No auto-renewal, no recurring charges. You buy credits once, they never expire, and you use them whenever. For a fuller breakdown of what you can actually do with an account's value, see our [complete valuation guide](/blog/tiktok-account-worth-2026).
 
@@ -218,7 +218,7 @@ Honest answer: it depends on what you're doing.
 **It's worth it** if you're:
 - Negotiating a brand deal and want a defensible number in writing
 - Listing your account for sale and need a valuation to anchor the price
-- Managing multiple accounts (the Power pack drops the per-evaluation cost to $3.30)
+- Managing multiple accounts (the Studio pack drops the per-evaluation cost to ~$1.00)
 
 We wrote a separate guide on [how much a TikTok account is actually worth](/blog/how-much-is-tiktok-account-worth-calculator) that walks through the sale angle in detail.
 

@@ -7,7 +7,7 @@ export const post32: BlogPost = {
   description:
     'Yes, the core TokValue valuation is free — here\'s exactly what you get with one free evaluation, what the paid report adds, and what it actually costs.',
   excerpt:
-    'One free evaluation gets you a real answer to "what\'s my account worth?" Here\'s what\'s free, what costs $9, and whether the paid report is worth it.',
+    'One free evaluation gets you a real answer to "what\'s my account worth?" Here\'s what\'s free, what costs $3.99, and whether the paid report is worth it.',
   tags: ['is TokValue free', 'TokValue pricing', 'TikTok account valuation', 'free TikTok valuation', 'creator economy'],
   publishedAt: '2026-08-16T09:00:00Z',
   readTime: '7 min',
@@ -85,9 +85,9 @@ Pricing is one-time credit packs, not a subscription. No auto-renewal, no recurr
 
 | Package | Credits | Price | Per evaluation |
 |---------|---------|-------|----------------|
-| Single | 1 | $9 | $9 |
-| Growth | 6 | $29 | ~$4.83 |
-| Power | 30 | $99 | $3.30 |
+| First Report | 1 | $3.99 | $3.99 |
+| Growth | 6 | $9.99 | ~$1.67 |
+| Studio | 30 | $29.99 | ~$1.00 |
 
 ## Is the Paid Report Worth It?
 
@@ -95,7 +95,7 @@ Honest answer: it depends on what you're doing with the number.
 
 **Skip it** if you're just curious. The free evaluation already answers "what is my TikTok account worth?"
 
-**Buy it** if you're negotiating a brand deal, listing your account for sale, or managing multiple accounts. In those situations, a $9 report that justifies a $2,000+ asking price is cheap insurance. If you're selling, our [guide to selling a TikTok account](/blog/sell-tiktok-account-how-much-guide-2026) explains how buyers expect to see a documented valuation.
+**Buy it** if you're negotiating a brand deal, listing your account for sale, or managing multiple accounts. In those situations, a $3.99 report that justifies a $2,000+ asking price is cheap insurance. If you're selling, our [guide to selling a TikTok account](/blog/sell-tiktok-account-how-much-guide-2026) explains how buyers expect to see a documented valuation.
 
 ## FAQ
 
@@ -106,7 +106,7 @@ Honest answer: it depends on what you're doing with the number.
 
 <details>
   <summary>How many free evaluations do I get?</summary>
-  One free evaluation per account. After that, you buy credit packs (from $9) if you want additional evaluations or the full report. There's no recurring subscription.
+  One free evaluation per account. After that, you buy credit packs (from $3.99) if you want additional evaluations or the full report. There's no recurring subscription.
 </details>
 
 <details>
@@ -116,7 +116,7 @@ Honest answer: it depends on what you're doing with the number.
 
 <details>
   <summary>Is there a subscription or any recurring charge?</summary>
-  No. Pricing is one-time credit packs — Single ($9), Growth ($29), Power ($99). Credits don't expire and there's no auto-renewal.
+  No. Pricing is one-time credit packs — First Report ($3.99), Growth ($9.99), Studio ($29.99). Credits don't expire and there's no auto-renewal.
 </details>
 
 <details>
@@ -126,7 +126,7 @@ Honest answer: it depends on what you're doing with the number.
 
 ## The Bottom Line
 
-TokValue is free where it matters: the valuation itself. One free evaluation gives you a real, niche-aware answer to "what's my account worth." The paid report exists for people who need the 12-month forecast and a documented breakdown to close deals — and it's a one-time $9, not a subscription.
+TokValue is free where it matters: the valuation itself. One free evaluation gives you a real, niche-aware answer to "what's my account worth." The paid report exists for people who need the 12-month forecast and a documented breakdown to close deals — and it's a one-time $3.99, not a subscription.
 
 If you're tired of tools that hide the real number behind a paywall, try the free evaluation. There's nothing hidden on the other side.
 
@@ -162,7 +162,7 @@ export const post33: BlogPost = {
   ],
   content: `# Free TikTok Account Valuation vs Paid: What's the Difference?
 
-Every TikTok valuation tool offers a "free" version, and almost none of them explain what you're actually getting before you hit the paywall. That's why so many creators end up confused — they put their handle in, get a number, and then discover the number they actually needed was behind a $9 report.
+Every TikTok valuation tool offers a "free" version, and almost none of them explain what you're actually getting before you hit the paywall. That's why so many creators end up confused — they put their handle in, get a number, and then discover the number they actually needed was behind a $3.99 report.
 
 This guide is the straight version. Here's exactly what a free TikTok account valuation gives you, what a paid one adds, when upgrading actually makes sense, and whether the paid report pays for itself.
 
@@ -206,7 +206,7 @@ The forecast is the big one. It converts a static number into a business plan �
 | Growth plan | — | ✅ |
 | Full dollar breakdown | — | ✅ |
 | Shareable PDF/PNG | — | ✅ |
-| Cost | $0 | from $9 |
+| Cost | $0 | from $3.99 |
 
 ## When to Upgrade: Realistic Scenarios
 
@@ -226,7 +226,7 @@ Run the ROI math yourself:
 
 | Item | Cost / range |
 |------|--------------|
-| Paid report (Single pack) | $9 |
+| Paid report (First Report) | $3.99 |
 | Per-evaluation cost with credit packs | $3.30 – $4.83 |
 | Typical micro-creator brand deal (public benchmarks) | $50 – $500 per post |
 
@@ -251,7 +251,7 @@ A single deal negotiated with a documented valuation covers the report cost many
 
 <details>
   <summary>How much does a paid TikTok valuation cost?</summary>
-  From $9 for a single report, with credit packs that lower the per-evaluation cost — $29 for 6 (~$4.83 each) or $99 for 30 ($3.30 each). One-time purchase, no subscription.
+  From $3.99 for a first report, with credit packs that lower the per-evaluation cost — $9.99 for 6 (~$1.67 each) or $29.99 for 30 (~$1.00 each). One-time purchase, no subscription.
 </details>
 
 <details>
