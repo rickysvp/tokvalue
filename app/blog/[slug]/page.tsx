@@ -11,6 +11,7 @@ import { TableOfContents } from './TableOfContents'
 import { ReadingProgress } from './ReadingProgress'
 import { BlogPostJsonLd } from './BlogPostJsonLd'
 import { ArticleContent } from './ArticleContent'
+import { InlineEvaluator } from '@/components/blog/InlineEvaluator'
 
 // 数据走本地 lib/blog + generateStaticParams，锁定静态生成
 export const dynamic = 'force-static'
@@ -179,19 +180,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               {/* Article body with CTAs */}
               <ArticleContent content={post.content} />
 
-              {/* Bottom CTA */}
-              <div className="mt-12 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-8 text-center">
-                <h3 className="text-xl font-bold">Ready to find out what your account is worth?</h3>
-                <p className="mt-2 text-neutral-400">
-                  Get a complete TikTok business valuation with our free evaluation tool.
-                </p>
-                <Link
-                  href="/"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#00F2EA] px-8 py-3 text-sm font-semibold text-black transition hover:bg-[#00D4CE]"
-                >
-                  Evaluate My Account →
-                </Link>
-              </div>
+              {/* Bottom CTA —— 内嵌评估框：文章页直接收 handle，不再把读者扔回首页 */}
+              <InlineEvaluator />
 
               {/* Share + back nav */}
               <div className="mt-10 flex items-center justify-between border-t border-neutral-800 pt-8">

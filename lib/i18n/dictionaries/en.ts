@@ -177,8 +177,8 @@ const en = {
       oneTime: 'One-time · No subscription',
       moneyBack: '7-day money-back guarantee',
       plans: [
-        { id: 'pack1', name: 'First Report', desc: 'Your first complete Brand Deal Toolkit: exact deal price, all rate blockers, 30-day plan, full analysis + PDF. One-time intro price.', highlight: true, badge: 'Intro Price' },
-        { id: 'pack6', name: 'Growth', desc: 'Six toolkits. Re-check your rate as your account grows and blockers clear. Best value per report.', highlight: false, badge: 'Best Value' },
+        { id: 'pack1', name: 'First Report', desc: 'Your first complete Brand Deal Toolkit: exact deal price, all rate blockers, 30-day plan, full analysis + PDF. One-time intro price.', highlight: false, badge: 'Intro Price' },
+        { id: 'pack6', name: 'Growth', desc: 'Six toolkits. Re-check your rate as your account grows and blockers clear. Best value per report — $1.67 each.', highlight: true, badge: 'Best Value' },
         { id: 'pack30', name: 'Studio', desc: 'Thirty toolkits. For managers and teams advising multiple creator accounts.', highlight: false },
       ],
     },

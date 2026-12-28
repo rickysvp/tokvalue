@@ -125,7 +125,7 @@ export function PricingSection({ dict, interactive = true, checkoutLoading, onCh
           <p className="max-w-xl mx-auto text-neutral-400 text-lg">{dict.home.pricing.subtitle}</p>
         </div>
 
-        {/* 3 个一次性套餐：首推套餐（First Report $3.99）视觉放大 */}
+        {/* 3 个一次性套餐：主推 Growth 6 份（$1.67/份，Best Value）视觉放大；First Report 保留 Intro Price 徽章作为低门槛入口 */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch mb-8">
           {/* Paid plans */}
           {paidPkgs.map((pkg) => {
