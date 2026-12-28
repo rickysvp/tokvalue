@@ -141,8 +141,9 @@ export async function POST(req: NextRequest) {
           ...(utm ? { utm } : {}),
         })
         console.log('[checkout] Pending purchase stored for:', email, 'checkoutId:', checkoutId)
-        // 漏斗事件（结账发起，不算收入）
-        recordEventFromRequest(req, {
+        // 漏斗事件（结账发起，不算收入）——必须 await：serverless 函数返回后执行环境会被冻结，
+        // fire-and-forget 的写库经常跑不完（历史证据：pending_purchases 7 条 vs checkout_start 1 条）
+        await recordEventFromRequest(req, {
           event_type: 'checkout_start',
           email,
           metadata: { packageId, credits: pkg.credits, amount: pkg.price, checkoutId, ...(utm ? { utm } : {}) },

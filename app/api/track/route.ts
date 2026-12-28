@@ -28,6 +28,13 @@ const TRACK_EVENT_TYPES: readonly string[] = [
   'paywall_view',
   'paywall_click',
   'upgrade_click',
+  // 付费墙内部分步埋点（定位"曝光→选包→输邮箱→建会话→跳转→关闭"的掉点位置）
+  'pkg_select',
+  'email_submit',
+  'lookup_returning',
+  'checkout_created',
+  'checkout_redirect',
+  'paywall_dismiss',
   // Commercial Growth PMF 事件（区分新定位与旧估值定位的转化差异）
   'commercial_snapshot_ready',
   // B3 Teaser 转化漏斗事件
@@ -51,11 +58,39 @@ const TRACK_EVENT_TYPES: readonly string[] = [
 ]
 
 /**
+ * 默认落库的漏斗事件：体积小（每月数百条）、价值高。
+ * page_view / search 这类高频事件默认不落库，避免每次浏览都唤醒 Neon 空转烧额度。
+ */
+const FUNNEL_EVENT_TYPES: readonly string[] = [
+  'tiktok_username_submitted',
+  'paywall_view',
+  'paywall_viewed',
+  'paywall_click',
+  'pkg_select',
+  'email_submit',
+  'lookup_returning',
+  'checkout_created',
+  'checkout_redirect',
+  'paywall_dismiss',
+  'upgrade_click',
+  'unlock_completed',
+  'teaser_viewed',
+  'commercial_snapshot_ready',
+  'report_viewed',
+  'report_shared',
+  'report_downloaded',
+  'email_verified',
+  'pricing_viewed',
+]
+
+/**
  * 客户端埋点接收端点。
  * 所有 tracker（PageViewTracker、trackEvent 等）统一发到此路由，
  * 由 lib/analytics 的 recordEventFromRequest 统一写入。
  *
  * 优化：
+ * - 落库开关：默认只落 FUNNEL_EVENT_TYPES（漏斗事件），page_view 等高频事件直接丢弃，
+ *   这是 Neon 免费额度不被空转烧穿的关键；设 ANALYTICS_TO_DB=1 恢复全量落库
  * - IP 限流（60 次/小时），防 analytics 刷数据
  * - event_type 白名单，禁止伪造服务端业务事件
  * - 过滤 bot/crawler，避免污染 UV/PV 数据
@@ -63,13 +98,21 @@ const TRACK_EVENT_TYPES: readonly string[] = [
  * - username/email/metadata 字段校验与截断，防垃圾数据
  */
 export async function POST(req: NextRequest) {
-  // 客户端埋点落库开关：默认关闭，避免每次 page_view 都唤醒 Neon（限流表+analytics 双写烧免费额度）。
-  // 在 Vercel 设置 ANALYTICS_TO_DB=1 可恢复全部客户端埋点；服务端业务事件直写 recordEventFromRequest 不受影响。
-  if (process.env.ANALYTICS_TO_DB !== '1') {
+  let body: Record<string, unknown>
+  try {
+    body = await req.json()
+  } catch {
+    return NextResponse.json({ ok: false, error: 'invalid_json' }, { status: 400 })
+  }
+
+  // 落库分级：全量模式（ANALYTICS_TO_DB=1）落所有白名单事件；
+  // 默认模式只落漏斗事件，page_view 这类"每次浏览都写一条"的事件直接跳过。
+  const fullAnalytics = process.env.ANALYTICS_TO_DB === '1'
+  const eventType = String(body.event_type || '')
+  if (!fullAnalytics && !FUNNEL_EVENT_TYPES.includes(eventType)) {
     return NextResponse.json({ ok: true, skipped: true })
   }
   try {
-    const body = await req.json()
 
     // IP 限流：防 analytics 刷数据（60 次/小时；限流服务异常时 fail-open 放行）
     const ipAllowed = await checkIpRateLimit(ipBucketKey('track', req), { limit: 60, windowHours: 1 })
@@ -78,7 +121,6 @@ export async function POST(req: NextRequest) {
     }
 
     // event_type 白名单：不在集合内直接拒绝（含缺失的情况，不再落库 'unknown' 垃圾数据）
-    const eventType = String(body.event_type || '')
     if (!TRACK_EVENT_TYPES.includes(eventType)) {
       return NextResponse.json({ ok: false, error: 'invalid_event_type' }, { status: 400 })
     }
@@ -123,16 +165,16 @@ export async function POST(req: NextRequest) {
     }
 
     // Extract session_id (client sid, used for UV dedup)
-    const sessionId = body.session_id || null
+    const sessionId = body.session_id ? String(body.session_id) : null
 
     // Normalize referrer — map Vercel preview URLs to production domain
-    const rawReferrer = body.referrer || ''
+    const rawReferrer = typeof body.referrer === 'string' ? body.referrer : ''
     const normalizedReferrer = normalizeReferrer(rawReferrer)
 
     await recordEventFromRequest(req, {
       // 已通过白名单校验（'upgrade_click' 为客户端事件，未收录进 EventType 联合类型，DB 列为 TEXT 无约束）
       event_type: eventType as EventType,
-      path: body.path || '/',
+      path: typeof body.path === 'string' ? body.path : '/',
       username,
       email,
       metadata,

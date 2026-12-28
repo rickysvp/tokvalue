@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
 import { PaidWall } from '@/components/PaidWall'
+import { trackEvent } from '@/lib/track-client'
 import type { Evaluation } from '@/types'
 import type { CreditBalance } from '@/lib/credits'
 
@@ -21,16 +22,23 @@ interface Props {
 }
 
 export function PaidWallModal({ open, onClose, onUnlock, result, existingBalance, isUnlocking, balanceLoading, username, mode = 'evaluate' }: Props) {
+  // 关闭即"付费墙流失"：记录在哪个模式被关掉，用于定位曝光→关闭的掉点
+  const handleClose = () => {
+    trackEvent('paywall_dismiss', { mode, hasUsername: !!username })
+    onClose()
+  }
+
   // ESC 关闭 + 锁定滚动
   useEffect(() => {
     if (!open) return
-    const handleEsc = (e: KeyboardEvent) => { if (e.key === 'Escape' && !isUnlocking) onClose() }
+    const handleEsc = (e: KeyboardEvent) => { if (e.key === 'Escape' && !isUnlocking) handleClose() }
     document.addEventListener('keydown', handleEsc)
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', handleEsc)
       document.body.style.overflow = ''
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, isUnlocking, onClose])
 
   if (!open) return null
@@ -38,12 +46,12 @@ export function PaidWallModal({ open, onClose, onUnlock, result, existingBalance
   return (
     <div
       className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center overflow-y-auto bg-black/70 backdrop-blur-sm p-4 sm:p-6"
-      onClick={(e) => { if (e.target === e.currentTarget && !isUnlocking) onClose() }}
+      onClick={(e) => { if (e.target === e.currentTarget && !isUnlocking) handleClose() }}
     >
       <div className="relative w-full max-w-2xl my-4 sm:my-8 max-h-[90vh] flex flex-col">
         {/* 关闭按钮 */}
         <button
-          onClick={() => { if (!isUnlocking) onClose() }}
+          onClick={() => { if (!isUnlocking) handleClose() }}
           className="absolute -top-3 -right-3 z-10 w-9 h-9 rounded-full bg-[#1a1a1a] border border-neutral-700 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
           aria-label="Close"
         >

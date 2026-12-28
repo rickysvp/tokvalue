@@ -14,6 +14,7 @@ import {
 } from '@/lib/credits-client'
 import { useI18n, t } from '@/lib/i18n'
 import { getUtm } from '@/lib/utm'
+import { trackEvent } from '@/lib/track-client'
 
 interface PaidWallProps {
   onUnlock: () => void
@@ -82,6 +83,7 @@ export function PaidWall({ onUnlock, result, existingBalance, isUnlocking, balan
     })
     const data = await res.json().catch(() => ({ error: dict.paidWall.sendFailed }))
     if (!res.ok) throw new Error(data.error || dict.paidWall.sendFailed)
+    trackEvent('checkout_created', { packageId: selectedPkg.id, devMode: !!data.devMode })
 
     // DEV_SKIP_PAYMENT：本地开发跳过 Creem，直接进入解锁态
     if (data.devMode) {
@@ -94,6 +96,7 @@ export function PaidWall({ onUnlock, result, existingBalance, isUnlocking, balan
       // 跳转前记住邮箱：支付成功回跳（?paid=success&email=...）后，
       // 回跳逻辑调 claimCreditsApi()（无 token 时自动带此邮箱走 guest 认领）
       setActiveEmail(trimmed)
+      trackEvent('checkout_redirect', { packageId: selectedPkg.id })
       window.location.href = data.checkoutUrl
       return
     }
@@ -112,6 +115,7 @@ export function PaidWall({ onUnlock, result, existingBalance, isUnlocking, balan
     }
     setLoading(true)
     setError('')
+    trackEvent('email_submit', { packageId: selectedPkg.id, mode })
     try {
       // 先查邮箱状态：已有额度的老用户 → 转复购选择（验证恢复 / 直接再买）
       const lookupRes = await fetch('/api/credits/lookup', {
@@ -122,6 +126,7 @@ export function PaidWall({ onUnlock, result, existingBalance, isUnlocking, balan
       const lookup = await lookupRes.json().catch(() => ({ hasCredits: false }))
 
       if (lookup.hasCredits) {
+        trackEvent('lookup_returning', { packageId: selectedPkg.id })
         setStep('returning-choice')
         return
       }
@@ -351,7 +356,10 @@ export function PaidWall({ onUnlock, result, existingBalance, isUnlocking, balan
                       return (
                         <button
                           key={pkg.id}
-                          onClick={() => setSelectedPkg(pkg)}
+                          onClick={() => {
+                            setSelectedPkg(pkg)
+                            trackEvent('pkg_select', { packageId: pkg.id, price: pkg.price })
+                          }}
                           className={`relative rounded-2xl p-4 text-left transition-all ${
                             isSelected
                               ? 'border-2 border-[#FF0050] bg-[#FF0050]/[0.08] shadow-lg shadow-[#FF0050]/15 ring-1 ring-[#FF0050]/30'

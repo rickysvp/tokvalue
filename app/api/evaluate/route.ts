@@ -388,8 +388,21 @@ export async function POST(req: NextRequest) {
     // 本地开发保留无 token 免费通道（开发便利）
     const IS_DEV = process.env.NODE_ENV === 'development'
 
-    // 免费试用已下线：prod 下未登录直接评估 → 要求付费（前端弹付费墙，默认首单 $3.99）
+    // 免费通道开关：默认开启"先看免费 teaser 再付费"。设 FREE_TEASER=0 可一键回退到
+    // 旧的"未登录直接付费墙"行为（不改代码，只改环境变量即可恢复原状）。
+    const FREE_TEASER = process.env.FREE_TEASER !== '0'
+
     if (!token && !IS_DEV) {
+      if (FREE_TEASER) {
+        // 价值先行：先验证邮箱拿免费 teaser（free_evaluations 每邮箱 1 次额度），
+        // 拿到 readiness score + 建议报价区间后，再引导付费解锁完整报告。
+        // 401 + NEED_VERIFY 会触发前端 VerifyEmailModal（mode='free'），验证后自动重评。
+        return NextResponse.json(
+          { error: 'Verify your email to see your free teaser. Your first full report is $3.99 one-time.', code: 'NEED_VERIFY' },
+          { status: 401 }
+        )
+      }
+      // 回退路径：未登录直接要求付费（前端弹付费墙，首单 $3.99）
       return NextResponse.json(
         { error: 'Your first full report is $3.99 one-time. Purchase to unlock the complete evaluation.', code: 'PAYMENT_REQUIRED' },
         { status: 402 }

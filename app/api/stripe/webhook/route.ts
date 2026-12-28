@@ -216,7 +216,8 @@ export async function POST(req: NextRequest) {
         console.log('[creem-webhook] credits granted for', email, 'checkout:', checkoutId, 'granted:', granted)
         // 漏斗事件（不算收入）：仅本次真正新发放时埋点，避免 webhook 重试/claim 幂等重放重复计数
         if (granted) {
-          recordEvent({
+          // 必须 await：serverless 返回后执行环境冻结，fire-and-forget 写库经常丢失
+          await recordEvent({
             event_type: 'checkout_success',
             email,
             metadata: { packageId, credits: pkg.credits, amount: paidAmountUsd, checkoutId, ...(utm ? { utm } : {}) },
