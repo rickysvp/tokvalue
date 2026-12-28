@@ -6,7 +6,7 @@ import { findEvaluation, findFreeEvaluation, findReusablePaidEvaluation, saveEva
 import { hydrateCommercial } from '@/lib/scoring/commercial'
 import { generateTrendAnalysis, generateCommercializationAdvice, generateContentStrategy } from '@/lib/deepseek'
 import { getBearerToken, verifySessionToken } from '@/lib/auth'
-import { consumeCredit, refundCredit, consumeFreeAllowance } from '@/lib/credits-server'
+import { consumeCredit, refundCredit, consumeFreeAllowance, getBalance } from '@/lib/credits-server'
 import { getServerDict } from '@/lib/i18n/server'
 import { recordEventFromRequest, recordEvent, recordFreeEvaluate } from '@/lib/analytics'
 import { getClientIp } from '@/lib/ip'
@@ -22,6 +22,10 @@ import type { RawProfile } from '@/types'
 import { ApiErrorResponse, Evaluation } from '@/types'
 
 export const dynamic = 'force-dynamic'
+
+// 免费 teaser 开关：默认开。设 FREE_TEASER=0 可一键回退到"先付费再看报告"的旧行为。
+// 注意：这里必须是模块级常量——它同时被"无 token 分支"和"有 token 但 0 余额分支"读取。
+const FREE_TEASER_ENABLED = process.env.FREE_TEASER !== '0'
 
 const cachedReportResponse = (evaluation: Evaluation, reviewId?: string) => NextResponse.json(
   { ...hydrateCommercial(evaluation), cached: true, isFree: false, access_level: 'full', ...(reviewId ? { review_id: reviewId } : {}) },
@@ -198,6 +202,15 @@ export async function POST(req: NextRequest) {
       }
       userEmail = payload.email
       isPaidMode = true
+      // 关键：邮箱验证通过只代表"有身份"，不代表"有钱"。
+      // 0 余额的已验证用户若直接进付费分支，会撞上 NO_CREDITS 402，
+      // 免费 teaser 就永远到不了用户眼前（验证成功后自动重评会立刻被 402 挡住）。
+      // 所以在免费 teaser 开启时，先看余额：没有 credits 就走免费路径。
+      if (FREE_TEASER_ENABLED) {
+        const balance = await getBalance(userEmail).catch(() => null)
+        const credits = balance ? Number(balance.credits || 0) : 0
+        if (credits <= 0) isPaidMode = false
+      }
     }
 
     // ═══════════════════════════════════════════
@@ -390,10 +403,8 @@ export async function POST(req: NextRequest) {
 
     // 免费通道开关：默认开启"先看免费 teaser 再付费"。设 FREE_TEASER=0 可一键回退到
     // 旧的"未登录直接付费墙"行为（不改代码，只改环境变量即可恢复原状）。
-    const FREE_TEASER = process.env.FREE_TEASER !== '0'
-
     if (!token && !IS_DEV) {
-      if (FREE_TEASER) {
+      if (FREE_TEASER_ENABLED) {
         // 价值先行：先验证邮箱拿免费 teaser（free_evaluations 每邮箱 1 次额度），
         // 拿到 readiness score + 建议报价区间后，再引导付费解锁完整报告。
         // 401 + NEED_VERIFY 会触发前端 VerifyEmailModal（mode='free'），验证后自动重评。
