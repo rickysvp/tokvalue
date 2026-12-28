@@ -44,6 +44,17 @@ export const CREDIT_PACKAGES: CreditPackage[] = RAW_PACKAGES.map(p => ({
   perUnit: `$${(p.price / p.credits).toFixed(2)} ${dict.home.pricing.perEvaluation}`,
 }))
 
+/**
+ * 购买记录/报告里展示的套餐价签，从套餐定义派生。
+ * 之前 dashboard 与报告解锁条是硬编码 '$9 / $29 / $99'，定价改到 $3.99 之后就一直在给用户看旧价。
+ */
+export const PACK_PRICE_LABEL: Record<string, string> = Object.fromEntries(
+  CREDIT_PACKAGES.map(p => [p.id, `$${p.price} pack`])
+)
+
+/** 首单价格（字符串，用于 UI 文案），派生自 pack1 */
+export const FIRST_REPORT_PRICE = `$${CREDIT_PACKAGES.find(p => p.id === 'pack1')?.price ?? 3.99}`
+
 /** 单次评估单价（USD），用于节省比例计算 */
 export function unitPrice(pkg: CreditPackage): number {
   return pkg.credits > 0 ? pkg.price / pkg.credits : pkg.price

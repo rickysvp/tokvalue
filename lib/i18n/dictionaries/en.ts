@@ -171,7 +171,6 @@ const en = {
       title: 'Your first full report is just $3.99',
       subtitle: 'One-time payment. No subscription. No auto-renewal.',
       footer: ['No auto-renewal', 'Email-linked', 'Cross-device access'],
-      freePlan: { name: 'Free', desc: 'Instant commercial snapshot — readiness score, suggested rate range, and your top rate blocker.', cta: 'Try Free' },
       getCta: 'Get Started',
       saveBadge: 'Save {pct}%',
       perEvaluation: 'per evaluation',
@@ -424,9 +423,9 @@ const en = {
     returningChoiceDesc: 'Verify your email to use your remaining credits. Or buy more. Your choice.',
     verifyToUseCredits: 'Verify & Use My Credits',
     buyMore: 'Buy More Evaluations',
-    // free 模式（免费评估邮箱验证：每邮箱 2 次终身免费额度）
+    // free 模式（免费评估邮箱验证：每邮箱 1 次免费额度）
     freeVerifyTitle: 'Verify Your Email',
-    freeVerifySubtitle: 'Each email gets 2 free evaluations. No payment needed.',
+    freeVerifySubtitle: 'Each email gets 1 free evaluation. No payment needed.',
     freeVerifiedSuccess: 'Email verified! Starting your free evaluation...',
   },
 

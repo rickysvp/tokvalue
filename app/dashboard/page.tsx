@@ -9,6 +9,7 @@ import { PillarScorecard } from '@/components/dashboard-v2/home/PillarScorecard'
 import { ProgressStrip, type HistoryNode } from '@/components/dashboard-v2/home/ProgressStrip'
 import { useDashboardData } from '@/components/dashboard/dashboard-data'
 import { trackEvent } from '@/lib/track-client'
+import { PACK_PRICE_LABEL } from '@/lib/credits'
 
 const TIER_WORD: Record<string, string> = {
   S: 'Premium Value',
@@ -137,13 +138,7 @@ export default function DashboardHomePage() {
   const creditsRemaining = balance?.credits ?? 0
   const lastPurchase = balance?.purchases?.[0]
   const packLabel = lastPurchase
-    ? lastPurchase.packageId === 'pack1'
-      ? '$9 pack'
-      : lastPurchase.packageId === 'pack6'
-        ? '$29 Growth pack'
-        : lastPurchase.packageId === 'pack30'
-          ? '$99 Studio pack'
-          : `${lastPurchase.credits}-pack`
+    ? PACK_PRICE_LABEL[lastPurchase.packageId] ?? `${lastPurchase.credits}-pack`
     : ''
   const date = latest?.computedAt
     ? new Date(latest.computedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })

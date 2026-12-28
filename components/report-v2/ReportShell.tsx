@@ -18,6 +18,7 @@ import { ThirtyDayPlan } from './sections/ThirtyDayPlan'
 import { ShareCardSection } from './sections/ShareCardSection'
 import { Methodology } from './sections/Methodology'
 import { TeaserMask } from './TeaserMask'
+import { FIRST_REPORT_PRICE } from '@/lib/credits'
 import { UnlockBar } from './UnlockBar'
 import { ReportNav } from './ReportNav'
 
@@ -121,7 +122,7 @@ export function ReportShell({ result, dict, isPremium, onUnlock }: {
 
       {!isPremium && (
         <UnlockBar
-          price="$9"
+          price={FIRST_REPORT_PRICE}
           ctaText={u.bar}
           includedText={u.included}
           includedItems={dict.reportV2.shell.included}

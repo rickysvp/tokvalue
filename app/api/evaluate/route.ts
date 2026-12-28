@@ -519,7 +519,9 @@ export async function POST(req: NextRequest) {
         }
         return NextResponse.json(
           {
-            error: `You've used all ${allowance.limit} free evaluations. Upgrade to unlock more.`,
+            error: allowance.limit === 1
+              ? 'You\'ve used your free evaluation. Upgrade to unlock the full report.'
+              : `You've used all ${allowance.limit} free evaluations. Upgrade to unlock more.`,
             code: 'FREE_LIMIT_EXHAUSTED',
           },
           { status: 402 }

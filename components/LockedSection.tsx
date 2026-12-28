@@ -33,7 +33,7 @@ export function LockedSection({
   icon,
   teaser,
   unlockLabel = 'Unlock',
-  priceLabel = '$9',
+  priceLabel = '$3.99',
   onUnlock,
 }: LockedSectionProps) {
   return (
