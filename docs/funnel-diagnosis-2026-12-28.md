@@ -61,7 +61,16 @@
 - 断流原因与第五节一致：交付价值前先要钱（402 硬墙）、付费墙内零埋点、SEO 承诺「免费」与实际不符——而不是 webhook 漏单或支付技术故障；
 - 之前把「首页 0 交易」当成全时段结论，是被默认 30 天过滤误导，后台查询必须先把日期范围拉开。
 
-副产品：Creem 里那 2 笔 12 月 checkout 会话已过期不可复用，无需处理。
+### 12 月那 2 次放弃，卡在哪一步（已核清）
+
+- Creem 分析页（默认近 30 天）显示 **已放弃的购物车 = 2、已恢复 = 0**，与库内两条 `pending_purchases` 一一对应：`lapetar02@gmail.com`（12-19 22:47 UTC，`ch_hqQ8AhAabTG2S7ghySUiO`）、`moneywaycompny0@gmail.com`（12-25 16:35 UTC，`ch_58ZIyuwOu35GrJ9fggqXLq`），都是 `pack1` $3.99。
+- 在实时模式支付页按两个邮箱搜索：均「未找到付款」；客户页共 4 条记录，也不含这两个邮箱。也就是说**没有生成 customer、没有 payment 记录、更没有「已拒绝」**——对照 11-09 那笔「已拒绝」，说明一旦真的发起过支付并且失败，Creem 会留痕。所以这不是支付方式不可用，也不是风控拒付，是**停在 Creem 结账表单上没提交**。
+- 生产密钥确为实时密钥：用测试密钥在 `test-api.creem.io` 查 4 个 checkout id（2 笔 12 月放弃 + 10-22 / 11-08 已支付），全部「Checkout not found」，即这些会话只存在于实时环境；测试环境里除了 8 月那笔 $99（customer `mode: test`）没有别的成功单。
+- 结账页本身没坏：今天用 `POST /api/checkout` 新建了一个实时会话（`qa-checkout-probe@tokvalue.com`，`ch_4ODOI3r80zUNGD4Miy7eSv`）在 Edge 里打开，页面正常渲染「1 Evaluation / $3.99 / 由 TokValue 提供」、邮箱已预填、默认国家 Vietnam、有「继续付款」。
+- 归纳：$3.99 的转化要用户在第三方页再填一遍全名/账单地址/选支付方式，这是明确摩擦点；对从 Google 进来的信息型流量，走到这一步的本来就只有 2/83。
+- 可选动作（**未执行，等你点头**）：Creem 分析页提示「Only checkouts for products with Abandoned Cart Recovery enabled」，并提供 `/dashboard/products?enableRecoveryAll=1` 入口。给 `1 Evaluation` 开启放弃购物车召回后，Creem 会自动给放弃用户发召回邮件——这会真的向外部用户发信，所以没擅自开。
+
+副产品：12 月那 2 笔会话在 Creem 侧已标为 abandoned、不可复用，无需处理；验证结账页时新建的探针会话已从 `pending_purchases` 删除（表内行数回到 7）。
 
 ## 五、动手顺序
 
