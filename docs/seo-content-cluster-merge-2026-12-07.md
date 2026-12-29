@@ -95,8 +95,15 @@
 6. **验证**：`npx tsc --noEmit` + `npm run build`；线上抽查被并篇返回 301、保留篇 200；GSC 重新提交保留篇索引。
 7. **观察**：2–4 周后在 GSC 确认被并篇不再出现在「已抓取未索引」，保留篇收录状态转好。
 
-## 7. 待确认决策点
+## 7. 决策与执行（2026-12-29 已执行）
 
-- [ ] **#3 处理方式**：默认 301 到 #2；还是先查 GSC 曝光数据，有排名就保留？
-- [ ] **是否现在执行代码合并**：确认后我按第 6 步顺序操作（先迁内容、再下线、加 301、改内链、跑构建验证）。
-- [ ] **定价口径复核**：$3.99 / $9.99 / $29.99 是否仍为当前实收价格？如有调整，合并文案按最新口径写。
+- [x] **#5 合并 → #4**：已执行。三段独有内容（功能矩阵 / 升级场景表 / 付费回本测算）迁入 `is-tokvalue-free-2026`，并新增 TOC 三项 + 一条 FAQ（"Can I sell my TikTok account based on a free valuation?"）；`free-tiktok-account-valuation-vs-paid` 的 post 对象已从 `posts-phase2-batch8.ts` 移除，`next.config.mjs` 加 308/301 永久重定向到 `is-tokvalue-free-2026`。回本测算里的旧数字 `$3.30 – $4.83` 已按现行定价改为 `~$1.67 (Growth) / ~$1.00 (Studio)`。
+- [x] **#3 保留**：不 301。判据为站内埋点（`analytics_events.path`，2026-08 至 12）：`free-tiktok-account-value-calculator-2026` 24 次访问，高于默认目标 `how-to-value-tiktok-account-free-2026` 仅 8 次；把它并进一个更没人读的页面会白白丢掉工具横评的独立意图。GSC 后台 unavailable 时以站内数据作代理判据。
+- [x] **定价口径复核**：$3.99 / $9.99 / $29.99 为当前实收价格（`lib/credits.ts` 与 Creem 产品 `prod_fKM7f1SpAYpG24kGrGagY` $3.99 / `prod_6pWUzlON7Uv5ixMx2W0GZu` $9.99 一致），合并文案按此口径写。
+
+线上验证（https://tokvalue.com）：旧 slug 308 → `/blog/is-tokvalue-free-2026`；合并页三段新内容渲染正常；sitemap 已无旧 slug；`#3` 仍 200。
+
+## 8. 后续（未执行）
+
+- `#4` 与 `#5` 合并后，若 GSC 里 `free-tiktok-account-valuation-vs-paid` 仍长期以 301 形态被抓取，可在 GSC 用「地址更改」工具确认收敛。
+- `#3` 保留的前提是它持续收到站内/自然流量；若 2 个月后仍零曝光，再评估 301 到 #2 或把内容并入竞品对比簇。
