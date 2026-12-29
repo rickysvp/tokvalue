@@ -15,6 +15,25 @@ import { NextRequest, NextResponse } from 'next/server'
  * 处理（JWT 可选，guest 通道需 body.email 校验 + Creem 反查 + 幂等表）。
  * 管理后台路由 (/api/tiktokmaster/*) 使用独立的 verifyAdminRequest() 验证。
  */
+/**
+ * /evaluate/<x> 里的 x 若不是真用户名，不要当成账号自动评估。
+ * 典型来源：外链、用户手输 tiktok.com/@xxx、占位文案 your_tiktok_handle 被复制。
+ * 放在 middleware 是为了在渲染前返回真正的 HTTP 307；若写在 page 里，
+ * 页面已开始流式输出后会退化成 200 + meta refresh，对爬虫不友好。
+ */
+const RESERVED_EVALUATE_SLUGS = new Set([
+  'tiktok',
+  'tiktok.com',
+  'tiktokcom',
+  'www',
+  'user',
+  'username',
+  'handle',
+  'account',
+  'your_tiktok_handle',
+  'undefined',
+])
+
 const PROTECTED_API_PATTERNS = [
   '/api/history',
   '/api/credits/consume',
@@ -25,6 +44,20 @@ const PROTECTED_API_PATTERNS = [
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
   const method = request.method
+
+  // /evaluate/<占位词> → /evaluate 入口页
+  const evaluateMatch = pathname.match(/^\/evaluate\/([^/]+)\/?$/)
+  if (evaluateMatch) {
+    let slug = ''
+    try {
+      slug = decodeURIComponent(evaluateMatch[1]).trim().replace(/^@/, '').toLowerCase()
+    } catch {
+      slug = ''
+    }
+    if (RESERVED_EVALUATE_SLUGS.has(slug)) {
+      return NextResponse.redirect(new URL('/evaluate', request.url), 307)
+    }
+  }
 
   // 只对 GET /api/history 等敏感路由进行基本检查
   const isProtectedRoute = PROTECTED_API_PATTERNS.some(
