@@ -57,6 +57,13 @@ const nextConfig = {
         destination: '/blog',
         permanent: true,
       },
+      // 2026-12-29 同质簇合并：free-vs-paid 孤岛页与 is-tokvalue-free 高度同题，
+      // 独有内容（功能矩阵 / 升级场景 / 回本测算）已并入后者，此处 301 收敛权重。
+      {
+        source: '/blog/free-tiktok-account-valuation-vs-paid',
+        destination: '/blog/is-tokvalue-free-2026',
+        permanent: true,
+      },
     ]
   },
   async headers() {

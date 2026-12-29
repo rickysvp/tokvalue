@@ -151,6 +151,9 @@ export const post31: BlogPost = {
     { id: 'short-answer', text: 'The Short Answer', level: 2 },
     { id: 'whats-free', text: 'What the Free Tier Includes', level: 2 },
     { id: 'whats-paid', text: 'What the Paid Tier Unlocks', level: 2 },
+    { id: 'feature-comparison', text: 'Free vs Paid: Feature Comparison', level: 2 },
+    { id: 'when-to-upgrade', text: 'When to Upgrade: Realistic Scenarios', level: 2 },
+    { id: 'does-the-paid-report-pay-for-itself', text: 'Does the Paid Report Pay for Itself?', level: 2 },
     { id: 'pricing', text: 'How the Pricing Works', level: 2 },
     { id: 'is-paid-worth-it', text: 'Is the Paid Tier Worth It?', level: 2 },
     { id: 'faq', text: 'FAQ', level: 2 },
@@ -197,6 +200,44 @@ The paid tier is for creators and sellers who need the full picture to negotiate
 
 Think of the free tier as the answer, and the paid tier as the workup. If you're negotiating a $5,000 brand deal, the $3.99 report that justifies your asking price is cheap insurance.
 
+## Free vs Paid: Feature Comparison
+
+| Feature | Free valuation | Paid report |
+|---------|----------------|-------------|
+| Overall assessment & tier | ✅ | ✅ |
+| Dollar value range | ✅ | ✅ |
+| Risk scan | ✅ | ✅ |
+| 12-month revenue forecast | — | ✅ |
+| Brand matching | — | ✅ |
+| Growth plan | — | ✅ |
+| Full dollar breakdown | — | ✅ |
+| Shareable PDF/PNG | — | ✅ |
+| Cost | $0 | from $3.99 |
+
+## When to Upgrade: Realistic Scenarios
+
+| Your situation | Free is enough? | Paid makes sense? |
+|----------------|-----------------|-------------------|
+| Curious about your number | ✅ | Rarely |
+| Preparing a brand-deal pitch | Maybe | ✅ — defensible numbers |
+| Selling your account | No | ✅ — buyers expect documentation |
+| Managing multiple accounts | Maybe | ✅ — bulk credits cut per-evaluation cost |
+| Just starting out (<10K followers) | ✅ | Not yet — grow first |
+
+If you're selling, buyers will ask to see your numbers — our [guide to selling a TikTok account](/blog/sell-tiktok-account-how-much-guide-2026) covers what documentation buyers expect.
+
+## Does the Paid Report Pay for Itself?
+
+Run the ROI math yourself:
+
+| Item | Cost / range |
+|------|--------------|
+| Paid report (First Report) | $3.99 |
+| Per-evaluation cost with credit packs | ~$1.67 (Growth) / ~$1.00 (Studio) |
+| Typical micro-creator brand deal (public benchmarks) | $50 – $500 per post |
+
+A single deal negotiated with a documented valuation covers the report cost many times over. The report doesn't get you the deal — your audience and content do. But it gives you a number you can defend, and creators who negotiate from data consistently land higher rates than creators who guess. For income ranges by tier, see our [TikTok creator income report](/blog/tiktok-creator-income-report-2026).
+
 ## How the Pricing Works
 
 Pricing is one-time, not a subscription:
@@ -242,6 +283,11 @@ We wrote a separate guide on [how much a TikTok account is actually worth](/blog
 <details>
   <summary>How is TokValue different from other free calculators?</summary>
   Most free calculators just multiply your follower count by a flat rate. TokValue weights 10 factors — niche, engagement rate, monetization history, authenticity, and more. See our [free calculator comparison](/blog/free-tiktok-account-value-calculator-2026) for the full rundown.
+</details>
+
+<details>
+  <summary>Can I sell my TikTok account based on a free valuation?</summary>
+  You can, but buyers expect documentation. A free value range is a starting point; the paid report's breakdown and export give you something defensible to attach to a listing. See our [selling guide](/blog/sell-tiktok-account-how-much-guide-2026) for the full process.
 </details>
 
 <details>
