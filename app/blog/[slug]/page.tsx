@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Calendar, Clock, ArrowLeft } from 'lucide-react'
-import { getPostBySlug, getAllPosts, getRelatedPosts, getAuthorBySlug, categoryToSlug } from '@/lib/blog'
+import { getPostBySlug, getAllPosts, getRelatedPosts, getAuthorBySlug, categoryToSlug, getTagsByMinPosts } from '@/lib/blog'
 import { extractTOC } from '@/lib/blog'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -70,6 +70,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const related = getRelatedPosts(slug, 3)
   const postUrl = `https://tokvalue.com/blog/${slug}`
   const author = getAuthorBySlug(post.author)
+
+  // 只保留有独立价值（≥2 篇文章共用）的 tag，见下方 tag 区块注释
+  const multiTagSet = new Set(getTagsByMinPosts(2))
+  const multiPostTags = post.tags.filter(t => multiTagSet.has(t))
 
   return (
     <div className="min-h-screen flex flex-col bg-black text-white">
@@ -141,7 +145,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                       {post.category}
                     </Link>
                   )}
-                  {post.tags.map(tag => (
+                  {/* 只连被 ≥2 篇文章引用的 tag：单文章 tag 页是薄内容（noindex、不进
+                      sitemap），在这里再链出去等于给 Google 持续制造「抓了但没价值」的 URL。
+                      这类 SEO 堆出来的 tag 从 110 个收敛到 13 个可爬入口。 */}
+                  {multiPostTags.map(tag => (
                     <Link
                       key={tag}
                       href={`/blog/tag/${tag.toLowerCase().replace(/ /g, '-')}`}
