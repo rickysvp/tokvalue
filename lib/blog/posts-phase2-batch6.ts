@@ -33,6 +33,8 @@ Both are fair. Exolyt is one of the most respected TikTok-only analytics platfor
 
 We evaluate TikTok account value at [TokValue](/), and the question creators actually need answered is "**how much is my account worth?**" For context on how account value works, read our [complete TikTok account valuation guide](/blog/tiktok-account-worth-2026).
 
+> Choosing between analytics suites is a different question from "just give me my number." If that's all you want, we tested the free options in [this comparison of free TikTok account value calculators](/blog/free-tiktok-account-value-calculator-2026).
+
 ## Why You're Searching "Exolyt" Right Now
 
 Let's be honest about the search intent: you want TikTok data, and you want to know which tool is worth paying for. The TikTok analytics space splits into three categories:
@@ -483,6 +485,8 @@ We built [TokValue](/) and have tested or analyzed the output of most tools in t
 TikTok\'s built-in analytics is a starting point, not a strategy. It shows your last 28 days of data, doesn\'t benchmark you against your niche, and never tells you what your account is worth. Meanwhile, brands are using enterprise tools to vet *you* before they email you. If they know your engagement quality, your fake-follower risk, and your fair rate — and you don\'t — you\'re negotiating blind.
 
 The tools below split into three categories: **valuation tools** (what\'s your account worth), **growth tools** (how to improve your numbers), and **enterprise intelligence** (brand-side research). Most people only need one or two.
+
+If you specifically want a free dollar estimate — no dashboard, no credit card — we already stress-tested the ones that rank for that search in our [honest comparison of free TikTok account value calculators](/blog/free-tiktok-account-value-calculator-2026).
 
 ## The 10 Best TikTok Analytics Tools
 

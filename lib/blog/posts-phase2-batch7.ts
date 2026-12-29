@@ -83,6 +83,8 @@ Here's what the free landscape actually looks like in 2026:
 
 Social Blade deserves a nod — it's honest about what it does (tracking growth, not pricing). We compared it head-to-head in our [Social Blade vs HypeAuditor vs TokValue](/blog/social-blade-vs-hypeauditor-vs-tokvalue) breakdown.
 
+If you want the wider picture beyond valuation, our [roundup of the best TikTok analytics tools in 2026](/blog/best-tiktok-analytics-tools-2026) ranks Exolyt, Pentos, HypeAuditor and the rest by what they're actually good at — and we dug into the closest competitor separately in [Exolyt vs TokValue](/blog/exolyt-vs-tokvalue-2026).
+
 The others are mostly variations on the same follower-count multiplier. They're not scams, exactly — they just answer a question nobody should be asking, which is "what's my follower count times a constant."
 
 ## What TokValue Does Differently
